@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://djazairelkheir.com/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://djazairelkheir.com/fr/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://djazairelkheir.com/en/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/"/>
@@ -29,11 +29,19 @@
   </url>
   <url>
     <loc>https://djazairelkheir.com/ber/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ber" href="https://djazairelkheir.com/ber/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/"/>
+  </url>
+  <url>
+    <loc>https://djazairelkheir.com/blog/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://djazairelkheir.com/blog/volunteering-2026/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

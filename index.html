@@ -561,6 +561,106 @@ html[dir="rtl"] .langs li a { text-align: right; }
 .act-fb:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .act-more { display: flex; justify-content: center; margin-top: 28px; }
 
+/* blog («المدونة التعليمية», Arabic only): article cards on the home page and /blog/, then the article page */
+.nav a[aria-current] { color: var(--ink); background: var(--green-mist); }
+.blog-home { background: var(--green-mist); border-block: 1px solid var(--hairline); }
+.post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.post { display: flex; }
+.post-link {
+  display: flex; flex-direction: column; width: 100%; overflow: hidden; color: inherit; text-decoration: none;
+  background: #fff; border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .25s, border-color .25s;
+}
+.post-link:hover { transform: translateY(-3px); border-color: rgba(92, 160, 27, .4); }
+.post-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--green-mist); }
+.post-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.post-link:hover .post-photo img { transform: scale(1.04); }
+.post-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 20px 20px; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.post-cat { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: var(--green-deep); color: #fff; font-weight: 700; }
+.post-cat svg { width: 14px; height: 14px; flex: none; }
+.post-meta time { display: inline-flex; align-items: center; gap: 6px; }
+.post-meta time svg { width: 15px; height: 15px; color: var(--red); flex: none; }
+.post-occ { font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--green-deep); margin-bottom: -4px; }
+.post h3 { font: 800 21px/1.55 var(--serif); text-wrap: balance; }
+.post-ex { font-size: 15px; line-height: 1.95; color: var(--muted); }
+.post-by { display: grid; gap: 2px; padding-inline-start: 12px; border-inline-start: 3px solid var(--red); font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.post-by b { color: var(--ink); font-size: 15px; }
+.post-more { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding-top: 4px; color: var(--green-deep); font-weight: 700; font-size: 15px; }
+.post-more svg { width: 18px; height: 18px; flex: none; transition: transform .25s; }
+.post-link:hover .post-more svg { transform: translateX(-4px); }
+/* one article only: a single wide card, the portrait at the start (as on the association's article cards) */
+.post-grid.one { grid-template-columns: minmax(0, 1fr); max-width: 1000px; margin-inline: auto; }
+.post-grid.one .post-link { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.post-grid.one .post-photo { position: relative; aspect-ratio: auto; min-height: 380px; }   /* the text sets the height */
+.post-grid.one .post-photo img { position: absolute; inset: 0; }
+.post-grid.one .post-more { margin-top: 6px; }
+.post-grid.one .post-body { justify-content: center; gap: 14px; padding: clamp(24px, 3.6vw, 44px); }
+.post-grid.one .post h3 { font-size: clamp(25px, 2.6vw, 33px); }
+.post-grid.one .post-ex { font-size: 16.5px; }
+
+/* the blog's own pages: a light head band, then the article in one readable column */
+.blog-hero, .post-head {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding-block: clamp(36px, 6vw, 72px) clamp(32px, 5vw, 60px);
+  background: linear-gradient(to bottom, #fff 0%, var(--paper-mid) 55%, var(--paper-low) 100%);
+  border-bottom: 1px solid var(--hairline);
+}
+.blog-hero .lattice, .post-head .lattice {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 65%); mask-image: linear-gradient(to right, #000 0%, transparent 65%);
+}
+.blog-hero h1, .post-head h1 { font: 800 clamp(30px, 4.2vw, 50px)/1.4 var(--serif); margin: 12px 0 14px; text-wrap: balance; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.crumbs a { color: var(--green-deep); font-weight: 600; text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.crumbs svg { width: 14px; height: 14px; opacity: .55; flex: none; }
+.blog-list { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px); }
+.post-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.post-portrait {
+  width: clamp(190px, 22vw, 270px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 26px;
+  background: var(--green-mist); outline: 7px solid #fff; box-shadow: 0 24px 48px -26px rgba(28, 36, 24, .55);
+}
+.post-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.post-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.post-line b { color: var(--ink); font-weight: 700; }
+.post-line time { display: inline-flex; align-items: center; gap: 6px; }
+.post-line time svg { width: 16px; height: 16px; color: var(--red); flex: none; }
+.post-wrap { width: min(760px, 100% - 32px); display: grid; gap: clamp(28px, 4vw, 40px); padding-block: clamp(36px, 6vw, 64px) clamp(56px, 8vw, 104px); }
+.post-content { display: grid; gap: 1.1em; font-size: clamp(17px, 1.45vw, 19.5px); line-height: 2.15; }
+.post-content .lead { font-size: 1.1em; font-weight: 600; }
+.post-line .post-read { display: inline-flex; align-items: center; gap: 6px; }
+.post-line .post-read svg { width: 16px; height: 16px; color: var(--green-deep); flex: none; }
+.post-toc { padding: 18px 22px; border-radius: var(--radius); background: var(--paper-mid); border: 1px solid var(--hairline); }
+.post-toc p { font-weight: 800; font-size: 15px; color: var(--green-deep); margin-bottom: 8px; }
+.post-toc ol { list-style: none; counter-reset: toc; display: grid; gap: 4px; }
+.post-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 15.5px; line-height: 1.8; }
+.post-toc li::before { content: counter(toc); flex: none; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; display: grid; place-items: center; background: var(--green-mist); color: var(--green-night); font-weight: 800; font-size: 13px; }
+.post-toc a { color: var(--ink); text-decoration: none; }
+.post-toc a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 4px; }
+.post-content h2 {
+  display: flex; align-items: baseline; gap: 12px; margin-top: .9em; scroll-margin-top: 90px;
+  font: 800 clamp(21px, 2vw, 26px)/1.6 var(--serif); color: var(--ink); text-wrap: balance;
+}
+.post-content h2::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--red); transform: translateY(-4px) rotate(45deg); border-radius: 1px; }
+.post-content .close { margin-top: .6em; padding: 22px 24px; border-radius: var(--radius); background: var(--green-mist); border-inline-start: 4px solid var(--green-deep); font-weight: 600; }
+.post-content mark { color: var(--green-night); font-weight: 800; background: linear-gradient(transparent 60%, rgba(189, 217, 19, .42) 0); padding-inline: 2px; }
+.post-about { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: var(--radius); background: var(--green-mist); border: 1px solid rgba(92, 160, 27, .22); }
+.post-about img { width: 78px; height: 78px; flex: none; border-radius: 50%; object-fit: cover; outline: 3px solid #fff; }
+.post-about-label { font-size: 13px; font-weight: 700; color: var(--green-deep); }
+.post-about-name { font: 800 18px/1.5 var(--serif); }
+.post-about-role { font-size: 14.5px; line-height: 1.85; color: var(--muted); }
+.post-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+.post-share p { font-weight: 700; margin-inline-end: 6px; }
+.share, .post-share .copy-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--hairline);
+  background: #fff; color: var(--ink); font: 600 14.5px/1.4 var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s;
+}
+.share svg, .post-share .copy-btn svg { width: 17px; height: 17px; flex: none; }
+.share.fb svg { color: #1877F2; }
+.share.wa svg { color: #1FAF56; }
+.share:hover, .post-share .copy-btn:hover { background: var(--green-mist); border-color: rgba(92, 160, 27, .4); }
+.post-back { display: flex; }
+
 /* lightbox (the photos of one activity) */
 .lightbox { margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; max-width: none; max-height: none; }
 .lightbox::backdrop { background: rgba(14, 20, 10, .88); }
@@ -633,6 +733,9 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
   }
   .act-grid::-webkit-scrollbar { display: none; }
   .act { scroll-snap-align: start; }
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-grid.one .post-link { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .post-grid.one .post-photo { min-height: 320px; }
   .donate { grid-template-columns: 1fr; }
   .facts { max-width: none; }
   .band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -671,6 +774,20 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
   .act-body { padding: 16px 16px 18px; }
   .act h3 { font-size: 17px; }
   .lb-prev, .lb-next { top: auto; bottom: 18px; }
+  .post-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .post-grid.one .post-link { grid-template-columns: minmax(0, 1fr); }
+  .post-grid.one .post-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .post-grid.one .post-body { padding: 18px 18px 20px; gap: 10px; }
+  .post-grid.one .post h3 { font-size: 22px; }
+  .post-grid.one .post-ex { font-size: 15px; }
+  .post-head-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .post-portrait { order: -1; width: 116px; aspect-ratio: 1; border-radius: 50%; outline-width: 4px; }
+  .post-about { align-items: flex-start; padding: 16px; gap: 14px; }
+  .post-about img { width: 60px; height: 60px; }
+  .post-content { line-height: 2.05; }
+  .post-content h2 { scroll-margin-top: 120px; }
+  .post-content .close { padding: 16px 16px; }
+  .post-toc { padding: 14px 16px; }
   .motes span:nth-child(n+9) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -694,6 +811,7 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
     <nav class="nav" aria-label="أقسام الصفحة">
       <a href="#about">من نحن</a>
       <a href="#activities">نشاطاتنا</a>
+      <a href="/blog/">المدونة</a>
       <a href="#goals">أهدافنا</a>
       <a href="#programs">برامجنا</a>
       <a href="#act">تطوّع وتبرّع</a>
@@ -813,6 +931,18 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
       </div>
       <ul class="act-grid"><li class="act reveal" style="--d:0.00s" data-w="34"><figure class="act-photo"><img src="/img/act/2026-12-07-bba-2-t.jpg" width="800" height="800" alt="صورة من نشاط: معاطف شتوية وأثاث منزلي لمستحقيه" loading="lazy" decoding="async"><span class="act-type">أسبوع التطوع</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-07-bba-1.jpg /img/act/2026-12-07-bba-2.jpg /img/act/2026-12-07-bba-3.jpg /img/act/2026-12-07-bba-4.jpg /img/act/2026-12-07-bba-5.jpg" data-start="1" data-title="معاطف شتوية وأثاث منزلي لمستحقيه" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>الصور</span><b>5</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">34</span>برج بوعريريج</span><time datetime="2026-12-07"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>07 ديسمبر 2026</time></p><h3>معاطف شتوية وأثاث منزلي لمستحقيه</h3><p class="act-sum">وزّع مكتب برج بوعريريج معاطف شتوية، خاصة في المناطق الجبلية والقرى النائية، وأثاثاً منزلياً من أسرّة وطاولات على مستحقيه.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0hfWeDnCuAjm3iMUhV6veomMc8w4d6qEfCsfW9zQ1LbUbyryYXpQoXDur9FPqyMjDl&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>التفاصيل على فيسبوك</span></a></div></li><li class="act reveal" style="--d:0.08s" data-w="31"><figure class="act-photo"><img src="/img/act/2026-12-06-oran-1-t.jpg" width="800" height="800" alt="صورة من نشاط: يوم تضامني في مركز الأشخاص بدون مأوى" loading="lazy" decoding="async"><span class="act-type">نشاط تضامني</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-06-oran-1.jpg /img/act/2026-12-06-oran-2.jpg /img/act/2026-12-06-oran-3.jpg /img/act/2026-12-06-oran-4.jpg /img/act/2026-12-06-oran-5.jpg /img/act/2026-12-06-oran-6.jpg /img/act/2026-12-06-oran-7.jpg" data-start="0" data-title="يوم تضامني في مركز الأشخاص بدون مأوى" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>الصور</span><b>7</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">31</span>وهران</span><time datetime="2026-12-06"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>06 ديسمبر 2026</time></p><h3>يوم تضامني في مركز الأشخاص بدون مأوى</h3><p class="act-sum">نظّم المكتب الولائي بوهران نشاطاً تضامنياً بمركز الأشخاص بدون مأوى التابع لـ SAMU SOCIAL: حلاقة لنزلاء المركز، وألبسة للرجال والنساء، ووجبة عشاء.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02sp9pdhgsouZYYAW4qSQ9tincVUChCJhJJc9wFAzNNXxPukTtve2jfXV6aJG4fWz4l&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>التفاصيل على فيسبوك</span></a></div></li><li class="act reveal" style="--d:0.16s" data-w="16"><figure class="act-photo"><img src="/img/act/2026-12-06-alger-3-t.jpg" width="800" height="600" alt="صورة من نشاط: أكثر من 150 وجبة ساخنة للأشخاص بدون مأوى" loading="lazy" decoding="async"><span class="act-type">وجبات ساخنة</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-06-alger-1.jpg /img/act/2026-12-06-alger-2.jpg /img/act/2026-12-06-alger-3.jpg /img/act/2026-12-06-alger-4.jpg /img/act/2026-12-06-alger-5.jpg /img/act/2026-12-06-alger-6.jpg" data-start="2" data-title="أكثر من 150 وجبة ساخنة للأشخاص بدون مأوى" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>الصور</span><b>6</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">16</span>الجزائر</span><time datetime="2026-12-06"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>06 ديسمبر 2026</time></p><h3>أكثر من 150 وجبة ساخنة للأشخاص بدون مأوى</h3><p class="act-sum">خرجة ميدانية وُزّعت فيها أكثر من 150 وجبة ساخنة على الأشخاص بدون مأوى، على مستوى بلديات العاصمة.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02r9W6HaPS3LzPoMXSkjzHJNYm62ZwT1HavYMmz9WjCkDE6umb5of7GPfXHbFFNuHql&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>التفاصيل على فيسبوك</span></a></div></li></ul>
       <p class="act-more reveal"><a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61596228325756" rel="me noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>تابعونا على فيسبوك</span></a></p>
+    </div>
+  </section>
+
+  <section class="section blog-home" id="blog">
+    <div class="wrap">
+      <div class="goals-head reveal">
+        <p class="kicker">المدونة التعليمية</p>
+        <h2>من المدونة</h2>
+        <p class="prose">مقالات في العمل التطوعي والتضامني وقضايا التنمية.</p>
+      </div>
+      <ul class="post-grid one"><li class="post reveal" style="--d:0.00s"><a class="post-link" href="/blog/volunteering-2026/"><figure class="post-photo"><img src="/img/blog/2026-12-07-volunteering-author.jpg" width="452" height="571" alt="" loading="lazy" decoding="async" style="object-position:44% 12%"></figure><div class="post-body"><p class="post-meta"><span class="post-cat"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13 21h8" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg>مقال</span><time datetime="2026-12-07"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>07 ديسمبر 2026</time></p><p class="post-occ">اليوم الدولي للمتطوعين 2026</p><h3>تحت شعار «كل إسهام يُحدث فرقاً»... نحو عمل تطوعي أكثر احترافية وحوكمة واستدامة</h3><p class="post-ex">يأتي اليوم الدولي للمتطوعين، المصادف للخامس من ديسمبر، هذا العام في سياق دولي متميز، باعتبار سنة 2026 السنة الدولية للمتطوعين من أجل التنمية…</p><p class="post-by"><b>البروفيسور بريش عبد القادر</b><span>خبير اقتصادي ونائب برلماني سابق، مهتم بقضايا التنمية وتقييم السياسات العمومية</span></p><span class="post-more"><span>اقرأ المقال</span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></span></div></a></li></ul>
+      <p class="act-more reveal"><a class="btn btn-ghost" href="/blog/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 18h-5" /><path d="M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></svg><span>كل المقالات</span></a></p>
     </div>
   </section>
 
