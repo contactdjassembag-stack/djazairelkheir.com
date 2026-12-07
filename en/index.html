@@ -42,6 +42,7 @@
       "alternateName": ["Djazair El Kheir", "Algeria Charity"],
       "url": "https://djazairelkheir.com/",
       "email": "contact@djazairelkheir.com",
+      "telephone": "+213 20 41 15 40",
       "sameAs": ["https://www.facebook.com/profile.php?id=61596228325756", "https://www.instagram.com/djazair_el_kheir/", "https://www.tiktok.com/@djazair.elkheir"],
       "foundingDate": "2012-01-15",
       "address": { "@type": "PostalAddress", "streetAddress": "حي دوزي 03، رقم 103", "addressLocality": "باب الزوار", "addressRegion": "الجزائر", "addressCountry": "DZ" },
@@ -509,6 +510,69 @@ html[dir="rtl"] .langs li a { text-align: right; }
   text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(28, 36, 24, .3);
 }
 
+/* activities («نشاطاتنا»): the latest posts of the wilaya offices, each linked to the official Facebook page */
+.activities { background: var(--paper); }
+.act-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.act {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .25s, border-color .25s;
+}
+.act:hover { transform: translateY(-3px); border-color: rgba(92, 160, 27, .4); }
+.act-photo { position: relative; aspect-ratio: 4 / 3; background: var(--green-mist); overflow: hidden; }
+.act-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.act-photo img.zoom { cursor: zoom-in; }
+.act:hover .act-photo img { transform: scale(1.04); }
+.act-type {
+  position: absolute; top: 12px; inset-inline-start: 12px; padding: 3px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); color: var(--green-night); font: 700 13px/1.7 var(--sans);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45);
+}
+.act-gallery {
+  position: absolute; bottom: 12px; inset-inline-end: 12px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border: 0; border-radius: 999px; background: rgba(28, 36, 24, .74); color: #fff;
+  font: 600 13px/1.7 var(--sans); cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  transition: background .2s;
+}
+.act-gallery:hover { background: var(--green-night); }
+.act-gallery svg { width: 16px; height: 16px; flex: none; }
+.act-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 20px 20px; }
+.act-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.act-w { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; background: var(--green-mist); color: var(--green-night); font-weight: 700; }
+.act-w .n { font-size: 11.5px; opacity: .6; font-variant-numeric: tabular-nums; }
+.act-meta time { display: inline-flex; align-items: center; gap: 6px; }
+.act-meta time svg { width: 15px; height: 15px; color: var(--red); flex: none; }
+.act h3 { font: 700 18px/1.6 var(--serif); text-wrap: balance; }
+.act-sum { font-size: 15px; line-height: 1.9; color: var(--muted); }
+.act-fb {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding-top: 4px;
+  font: 600 14.5px/1.5 var(--sans); color: var(--green-deep); text-decoration: none;
+}
+.act-fb svg { width: 18px; height: 18px; flex: none; }
+.act-fb:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.act-more { display: flex; justify-content: center; margin-top: 28px; }
+
+/* lightbox (the photos of one activity) */
+.lightbox { margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; max-width: none; max-height: none; }
+.lightbox::backdrop { background: rgba(14, 20, 10, .88); }
+.lightbox figure { display: grid; gap: 12px; justify-items: center; }
+.lightbox img {
+  width: auto; height: auto; max-width: min(92vw, 900px); max-height: calc(100vh - 120px); border-radius: 14px;
+  background: rgba(255, 255, 255, .06); touch-action: pan-y; user-select: none; -webkit-user-drag: none;
+}
+.lightbox figcaption { max-width: min(92vw, 640px); color: #fff; font-size: 14px; line-height: 1.7; text-align: center; }
+.lb-close, .lb-prev, .lb-next {
+  position: fixed; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #fff; cursor: pointer; transition: background .2s;
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(255, 255, 255, .3); }
+.lb-close svg, .lb-prev svg, .lb-next svg { width: 24px; height: 24px; }
+.lb-close { top: 16px; inset-inline-end: 16px; }
+.lb-prev, .lb-next { top: calc(50% - 23px); }
+.lb-prev { inset-inline-start: 16px; }
+.lb-next { inset-inline-end: 16px; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+
 /* ---------- reveal on scroll ----------
    The script marks only what starts below the first screen as .pending; anything it never reaches stays visible. */
 .reveal { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -553,6 +617,13 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
   .vmv-grid { grid-template-columns: 1fr; }
   .pledges { grid-template-columns: 1fr; }
   .weeks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .act-grid {   /* a row to swipe, edge to edge */
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(260px, 46%);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -16px; padding: 4px 16px 10px; scroll-padding-inline: 16px;
+  }
+  .act-grid::-webkit-scrollbar { display: none; }
+  .act { scroll-snap-align: start; }
   .donate { grid-template-columns: 1fr; }
   .facts { max-width: none; }
   .band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -587,6 +658,10 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
   .fact span { font-size: 12px; }
   .week { padding: 16px 14px 18px; gap: 10px; }
   .week h3 { font-size: 15.5px; }
+  .act-grid { grid-auto-columns: 84%; gap: 12px; }
+  .act-body { padding: 16px 16px 18px; }
+  .act h3 { font-size: 17px; }
+  .lb-prev, .lb-next { top: auto; bottom: 18px; }
   .motes span:nth-child(n+9) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -609,6 +684,7 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
     </a>
     <nav class="nav" aria-label="Page sections">
       <a href="#about">About</a>
+      <a href="#activities">Activities</a>
       <a href="#goals">Goals</a>
       <a href="#programs">Programmes</a>
       <a href="#act">Get involved</a>
@@ -719,6 +795,18 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
         <figcaption>Wilaya boundaries: <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a></figcaption>
       </figure>
       <ul class="chips presence-list reveal" style="--d:.06s" aria-label="Wilayas where the association is active"><li data-w="01"><span class="n">01</span>Adrar</li><li data-w="03"><span class="n">03</span>Laghouat</li><li data-w="05"><span class="n">05</span>Batna</li><li data-w="06"><span class="n">06</span>Béjaïa</li><li data-w="07"><span class="n">07</span>Biskra</li><li data-w="08"><span class="n">08</span>Béchar</li><li data-w="09"><span class="n">09</span>Blida</li><li data-w="11"><span class="n">11</span>Tamanrasset</li><li data-w="12"><span class="n">12</span>Tébessa</li><li data-w="13"><span class="n">13</span>Tlemcen</li><li data-w="14"><span class="n">14</span>Tiaret</li><li data-w="16"><span class="n">16</span>Algiers</li><li data-w="17"><span class="n">17</span>Djelfa</li><li data-w="19"><span class="n">19</span>Sétif</li><li data-w="21"><span class="n">21</span>Skikda</li><li data-w="22"><span class="n">22</span>Sidi Bel Abbès</li><li data-w="23"><span class="n">23</span>Annaba</li><li data-w="24"><span class="n">24</span>Guelma</li><li data-w="25"><span class="n">25</span>Constantine</li><li data-w="26"><span class="n">26</span>Médéa</li><li data-w="28"><span class="n">28</span>M'Sila</li><li data-w="29"><span class="n">29</span>Mascara</li><li data-w="31"><span class="n">31</span>Oran</li><li data-w="32"><span class="n">32</span>El Bayadh</li><li data-w="34"><span class="n">34</span>Bordj Bou Arréridj</li><li data-w="35"><span class="n">35</span>Boumerdès</li><li data-w="37"><span class="n">37</span>Tindouf</li><li data-w="43"><span class="n">43</span>Mila</li><li data-w="44"><span class="n">44</span>Aïn Defla</li><li data-w="48"><span class="n">48</span>Relizane</li><li data-w="52"><span class="n">52</span>Béni Abbès</li><li data-w="53"><span class="n">53</span>In Salah</li><li data-w="60"><span class="n">60</span>Barika</li><li data-w="67"><span class="n">67</span>Ksar El Boukhari</li></ul>
+    </div>
+  </section>
+
+  <section class="section activities" id="activities">
+    <div class="wrap">
+      <div class="goals-head reveal">
+        <p class="kicker">Our activities</p>
+        <h2>In the field, across the wilayas</h2>
+        <p class="prose">The latest work of our wilaya offices in the field.</p>
+      </div>
+      <ul class="act-grid"><li class="act reveal" style="--d:0.00s" data-w="34"><figure class="act-photo"><img src="/img/act/2026-12-07-bba-2-t.jpg" width="800" height="800" alt="Photo from the activity: Winter coats and home furniture for families" loading="lazy" decoding="async"><span class="act-type">Volunteering Week</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-07-bba-1.jpg /img/act/2026-12-07-bba-2.jpg /img/act/2026-12-07-bba-3.jpg /img/act/2026-12-07-bba-4.jpg /img/act/2026-12-07-bba-5.jpg" data-start="1" data-title="Winter coats and home furniture for families" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>Photos</span><b>5</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">34</span>Bordj Bou Arréridj</span><time datetime="2026-12-07"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>7 December 2026</time></p><h3>Winter coats and home furniture for families</h3><p class="act-sum">The Bordj Bou Arréridj office handed out winter coats, especially in mountain areas and remote villages, as well as beds and tables.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0hfWeDnCuAjm3iMUhV6veomMc8w4d6qEfCsfW9zQ1LbUbyryYXpQoXDur9FPqyMjDl&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Details on Facebook (in Arabic)</span></a></div></li><li class="act reveal" style="--d:0.08s" data-w="31"><figure class="act-photo"><img src="/img/act/2026-12-06-oran-1-t.jpg" width="800" height="800" alt="Photo from the activity: A day of solidarity at the homeless shelter" loading="lazy" decoding="async"><span class="act-type">Solidarity action</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-06-oran-1.jpg /img/act/2026-12-06-oran-2.jpg /img/act/2026-12-06-oran-3.jpg /img/act/2026-12-06-oran-4.jpg /img/act/2026-12-06-oran-5.jpg /img/act/2026-12-06-oran-6.jpg /img/act/2026-12-06-oran-7.jpg" data-start="0" data-title="A day of solidarity at the homeless shelter" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>Photos</span><b>7</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">31</span>Oran</span><time datetime="2026-12-06"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>6 December 2026</time></p><h3>A day of solidarity at the homeless shelter</h3><p class="act-sum">The Oran wilaya office held a solidarity day at the SAMU Social homeless shelter: haircuts for residents, clothes for men and women, and a dinner.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02sp9pdhgsouZYYAW4qSQ9tincVUChCJhJJc9wFAzNNXxPukTtve2jfXV6aJG4fWz4l&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Details on Facebook (in Arabic)</span></a></div></li><li class="act reveal" style="--d:0.16s" data-w="16"><figure class="act-photo"><img src="/img/act/2026-12-06-alger-3-t.jpg" width="800" height="600" alt="Photo from the activity: More than 150 hot meals for homeless people" loading="lazy" decoding="async"><span class="act-type">Hot meals</span><button class="act-gallery" type="button" data-photos="/img/act/2026-12-06-alger-1.jpg /img/act/2026-12-06-alger-2.jpg /img/act/2026-12-06-alger-3.jpg /img/act/2026-12-06-alger-4.jpg /img/act/2026-12-06-alger-5.jpg /img/act/2026-12-06-alger-6.jpg" data-start="2" data-title="More than 150 hot meals for homeless people" hidden><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></svg><span>Photos</span><b>6</b></button></figure><div class="act-body"><p class="act-meta"><span class="act-w"><span class="n">16</span>Algiers</span><time datetime="2026-12-06"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg>6 December 2026</time></p><h3>More than 150 hot meals for homeless people</h3><p class="act-sum">A field outing: more than 150 hot meals handed out to homeless people across the capital’s municipalities.</p><a class="act-fb" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02r9W6HaPS3LzPoMXSkjzHJNYm62ZwT1HavYMmz9WjCkDE6umb5of7GPfXHbFFNuHql&amp;id=61596228325756" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Details on Facebook (in Arabic)</span></a></div></li></ul>
+      <p class="act-more reveal"><a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61596228325756" rel="me noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Follow us on Facebook</span></a></p>
     </div>
   </section>
 
@@ -900,6 +988,10 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
           <span class="ic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg></span>
           <span><span class="label">Email address</span><span class="addr">contact@djazairelkheir.com</span></span>
         </a>
+        <a class="mail-card reveal" style="--d:.15s" href="tel:+21320411540">
+          <span class="ic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg></span>
+          <span><span class="label">Phone</span><span class="addr" dir="ltr">020 41 15 40</span></span>
+        </a>
         <div class="mail-card seat reveal" style="--d:.18s">
           <span class="ic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
           <span><span class="label">Association headquarters</span><span class="addr">Cité Douzi 03, No. 103, Bab Ezzouar, Algiers</span></span>
@@ -938,6 +1030,13 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
     </div>
   </div>
 </footer>
+
+<dialog class="lightbox" aria-label="Photos of the activity">
+  <button class="lb-close" type="button" aria-label="Close"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+  <button class="lb-prev" type="button" aria-label="Previous photo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m15 18-6-6 6-6" /></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Next photo"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m9 18 6-6-6-6" /></svg></button>
+</dialog>
 
 <script>
 (() => {
@@ -992,6 +1091,45 @@ html.paused *, html.paused *::before, html.paused *::after { animation-play-stat
       li.addEventListener("mouseenter", () => light(li.dataset.w, true));
       li.addEventListener("mouseleave", () => { if (cur !== li.dataset.w) light(li.dataset.w, false); });
     });
+  }
+
+  /* activities: the photos of an activity in a lightbox (<dialog>). Without script the cover and the Facebook
+     link stay; arrows, swipe and Escape inside. */
+  const lb = document.querySelector(".lightbox");
+  if (lb && lb.showModal) {
+    const img = lb.querySelector("img"), cap = lb.querySelector("figcaption"), rtl = root.dir === "rtl";
+    let list = [], at = 0, title = "", x0 = null;
+    const draw = () => {
+      img.src = list[at];
+      img.alt = `${title} (${at + 1}/${list.length})`;
+      cap.textContent = `${at + 1} / ${list.length} · ${title}`;
+      lb.classList.toggle("single", list.length < 2);
+    };
+    const go = (step) => { at = (at + step + list.length) % list.length; draw(); };
+    document.querySelectorAll(".act-gallery").forEach((btn) => {
+      btn.hidden = false;
+      const open = () => { list = btn.dataset.photos.split(" "); title = btn.dataset.title; at = +btn.dataset.start || 0; draw(); lb.showModal(); };
+      btn.addEventListener("click", open);
+      const cover = btn.closest(".act-photo").querySelector("img");
+      cover.classList.add("zoom");
+      cover.addEventListener("click", open);
+    });
+    lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+    lb.querySelector(".lb-prev").addEventListener("click", () => go(-1));
+    lb.querySelector(".lb-next").addEventListener("click", () => go(1));
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") go(rtl ? 1 : -1);
+      if (e.key === "ArrowRight") go(rtl ? -1 : 1);
+    });
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });   /* a click on the backdrop */
+    img.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+    img.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go((dx < 0) !== rtl ? 1 : -1);
+    });
+    lb.addEventListener("close", () => img.removeAttribute("src"));
   }
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
