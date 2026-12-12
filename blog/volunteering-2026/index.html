@@ -554,6 +554,20 @@ html[dir="rtl"] .langs li a { text-align: right; }
 .act-fb svg { width: 18px; height: 18px; flex: none; }
 .act-fb:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .act-more { display: flex; justify-content: center; margin-top: 28px; }
+/* wide screens, rows of three without a gap: with 4 (or 1) activities the newest takes the whole first row, its photo
+   beside the text; with 5 (or 2) the two newest share the first row. Narrower screens swipe a row (below). */
+@media (min-width: 901px) {
+  .act-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .act { grid-column: span 2; }
+  .act:first-child:nth-last-child(3n+2), .act:first-child:nth-last-child(3n+2) + .act { grid-column: span 3; }
+  .act:first-child:nth-last-child(3n+1) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .act:first-child:nth-last-child(3n+1) .act-photo { aspect-ratio: auto; min-height: 360px; }
+  .act:first-child:nth-last-child(3n+1) .act-photo img { position: absolute; inset: 0; }
+  .act:first-child:nth-last-child(3n+1) .act-body { justify-content: center; gap: 14px; padding: 34px 38px; }
+  .act:first-child:nth-last-child(3n+1) h3 { font-size: 24px; }
+  .act:first-child:nth-last-child(3n+1) .act-sum { font-size: 16.5px; }
+  .act:first-child:nth-last-child(3n+1) .act-fb { margin-top: 6px; }
+}
 
 /* blog («المدونة التعليمية», Arabic only): article cards on the home page and /blog/, then the article page */
 .nav a[aria-current] { color: var(--ink); background: var(--green-mist); }
