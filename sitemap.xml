@@ -37,6 +37,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/"/>
   </url>
   <url>
+    <loc>https://djazairelkheir.com/volunteer/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="ber" href="https://djazairelkheir.com/ber/tiwizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/volunteer/"/>
+  </url>
+  <url>
+    <loc>https://djazairelkheir.com/fr/benevolat/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="ber" href="https://djazairelkheir.com/ber/tiwizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/volunteer/"/>
+  </url>
+  <url>
+    <loc>https://djazairelkheir.com/en/volunteer/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="ber" href="https://djazairelkheir.com/ber/tiwizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/volunteer/"/>
+  </url>
+  <url>
+    <loc>https://djazairelkheir.com/ber/tiwizi/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://djazairelkheir.com/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://djazairelkheir.com/fr/benevolat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://djazairelkheir.com/en/volunteer/"/>
+    <xhtml:link rel="alternate" hreflang="ber" href="https://djazairelkheir.com/ber/tiwizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://djazairelkheir.com/volunteer/"/>
+  </url>
+  <url>
     <loc>https://djazairelkheir.com/blog/</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
